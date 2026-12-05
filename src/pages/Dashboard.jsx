@@ -559,7 +559,7 @@ export default function Dashboard() {
           <div className="px-3 pb-4 pt-5 sm:px-4">
             <div className="h-[248px]">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={energyData} margin={{ top: 5, right: 6, left: -18, bottom: 8 }}>
+                <BarChart data={energyData} margin={{ top: 5, right: 6, left: 0, bottom: 8 }}>
                   <CartesianGrid vertical={false} stroke="#eef2f7" strokeDasharray="3 3" />
                   <XAxis
                     dataKey="name"
@@ -620,7 +620,7 @@ export default function Dashboard() {
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart
                   data={environmentalTrend}
-                  margin={{ top: 4, right: 10, left: -20, bottom: 0 }}
+                  margin={{ top: 4, right: 10, left: 0, bottom: 0 }}
                 >
                   <defs>
                     <linearGradient id="impactGradient" x1="0" y1="0" x2="0" y2="1">

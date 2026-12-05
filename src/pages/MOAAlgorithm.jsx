@@ -517,7 +517,7 @@ export default function MOAAlgorithm() {
 
               <div className="mt-5 h-[290px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <ComposedChart data={chartData} margin={{ top: 10, right: 15, left: -20, bottom: 2 }}>
+                  <ComposedChart data={chartData} margin={{ top: 10, right: 15, left: 0, bottom: 2 }}>
                     <defs>
                       <linearGradient id="fitnessGradient" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stopColor="#3b82f6" stopOpacity={0.28} />
@@ -531,6 +531,7 @@ export default function MOAAlgorithm() {
                       tickLine={false}
                       tick={{ fontSize: 9.5, fill: '#94a3b8' }}
                       tickFormatter={(value) => `${value}`}
+                      minTickGap={28}
                     />
                     <YAxis
                       domain={[70, 100]}
@@ -782,7 +783,7 @@ export default function MOAAlgorithm() {
       <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-            <BookOpen className="h-4.5 w-4.5" />
+            <BookOpen className="h-[18px] w-[18px]" />
           </span>
           <div>
             <p className="font-display text-[13px] font-bold text-slate-900">

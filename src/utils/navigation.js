@@ -41,10 +41,15 @@ export function getPageMeta(pathname) {
   if (pathname === '/') {
     return { title: 'Dashboard', section: 'Workspace', breadcrumb: 'Network Overview' }
   }
-  const item = navItems.find((navItem) => pathname.startsWith(navItem.path))
+  const item = navItems.find(
+    (navItem) => navItem.path !== '/' && pathname.startsWith(navItem.path),
+  )
+  if (!item) {
+    return { title: 'Page not found', section: 'Workspace', breadcrumb: '404' }
+  }
   return {
-    title: item?.label || 'Dashboard',
+    title: item.label,
     section: navGroups.find((group) => group.items.includes(item))?.label || 'Workspace',
-    breadcrumb: item?.label || 'Dashboard',
+    breadcrumb: item.label,
   }
 }

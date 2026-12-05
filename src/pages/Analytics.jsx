@@ -256,7 +256,7 @@ export default function Analytics() {
       <PageHeader
         title="Analytics & Reports"
         subtitle="Track network quality, environmental performance and optimization outcomes across your footprint."
-        badge={<Badge tone="blue" dot>Live analytics</Badge>}
+        badge={<Badge tone="amber" dot>Demo analytics</Badge>}
         actions={
           <>
             <Button variant="secondary" icon={FileDown} onClick={handlePrint} className="no-print">
@@ -330,8 +330,8 @@ export default function Analytics() {
             </select>
           </div>
           <span className="hidden items-center gap-1.5 text-[9px] font-medium text-slate-400 lg:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            Updated 4 min ago
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+            Mock data · refreshed locally
           </span>
         </div>
       </Card>
@@ -410,7 +410,7 @@ export default function Analytics() {
           <div className="px-3 pb-4 pt-4 sm:px-4">
             <div className="h-[290px]">
               <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={qualityData} margin={{ top: 8, right: 12, left: -22, bottom: 2 }}>
+                <ComposedChart data={qualityData} margin={{ top: 8, right: 12, left: 0, bottom: 2 }}>
                   <defs>
                     <linearGradient id="quality5gArea" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stopColor="#8b5cf6" stopOpacity={0.18} />
@@ -584,7 +584,7 @@ export default function Analytics() {
           <div className="px-3 pb-4 pt-5 sm:px-4">
             <div className="h-[245px]">
               <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={environmentData} margin={{ top: 5, right: 12, left: -20, bottom: 2 }}>
+                <ComposedChart data={environmentData} margin={{ top: 5, right: 12, left: 0, bottom: 2 }}>
                   <CartesianGrid vertical={false} stroke="#eef2f7" strokeDasharray="3 3" />
                   <XAxis
                     dataKey="month"
@@ -656,7 +656,7 @@ export default function Analytics() {
           <div className="px-3 pb-4 pt-5 sm:px-4">
             <div className="h-[245px]">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={energyByRegion} margin={{ top: 5, right: 6, left: -22, bottom: 2 }}>
+                <BarChart data={energyByRegion} margin={{ top: 5, right: 6, left: 0, bottom: 2 }}>
                   <CartesianGrid vertical={false} stroke="#eef2f7" strokeDasharray="3 3" />
                   <XAxis
                     dataKey="region"
@@ -705,7 +705,7 @@ export default function Analytics() {
           <div className="px-3 pb-4 pt-5 sm:px-4">
             <div className="h-[265px]">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={optimizationPerformance} margin={{ top: 5, right: 4, left: -22, bottom: 2 }}>
+                <BarChart data={optimizationPerformance} margin={{ top: 5, right: 4, left: 0, bottom: 2 }}>
                   <CartesianGrid vertical={false} stroke="#eef2f7" strokeDasharray="3 3" />
                   <XAxis
                     dataKey="run"

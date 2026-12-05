@@ -412,7 +412,7 @@ export default function Results() {
           <div className="px-3 pb-4 pt-4 sm:px-4">
             <div className="h-[265px]">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={performanceData} margin={{ top: 8, right: 5, left: -22, bottom: 2 }}>
+                <BarChart data={performanceData} margin={{ top: 8, right: 5, left: 0, bottom: 2 }}>
                   <CartesianGrid vertical={false} stroke="#eef2f7" strokeDasharray="3 3" />
                   <XAxis
                     dataKey="metric"
