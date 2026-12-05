@@ -3,6 +3,7 @@ import {
   BrainCircuit,
   LayoutDashboard,
   MapPinned,
+  RadioTower,
   Rocket,
   Settings,
   Sigma,
@@ -13,6 +14,7 @@ export const navGroups = [
   {
     label: 'Workspace',
     items: [
+      { label: 'Command Center', path: '/command', icon: RadioTower },
       { label: 'Dashboard', path: '/', icon: LayoutDashboard },
       { label: 'Network Areas', path: '/areas', icon: MapPinned },
       { label: 'Optimization', path: '/optimization', icon: SlidersHorizontal },

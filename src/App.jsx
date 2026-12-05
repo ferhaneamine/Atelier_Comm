@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { AlertTriangle } from 'lucide-react'
 import AppLayout from './layouts/AppLayout'
 import Dashboard from './pages/Dashboard'
+import MoaCommandCenter from './pages/MoaCommandCenter'
 import NetworkAreas from './pages/NetworkAreas'
 import Optimization from './pages/Optimization'
 import MOAAlgorithm from './pages/MOAAlgorithm'
@@ -33,6 +34,7 @@ export default function App() {
     <Routes>
       <Route element={<AppLayout />}>
         <Route index element={<Dashboard />} />
+        <Route path="command" element={<MoaCommandCenter />} />
         <Route path="areas" element={<NetworkAreas />} />
         <Route path="optimization" element={<Optimization />} />
         <Route path="moa" element={<MOAAlgorithm />} />

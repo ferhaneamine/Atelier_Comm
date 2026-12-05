@@ -77,7 +77,7 @@ export default function Sidebar({ open, onClose }) {
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-[10.5px] font-semibold text-blue-100">Demo environment</p>
-              <p className="truncate text-[9.5px] text-slate-500">MOA backend not connected</p>
+              <p className="truncate text-[9.5px] text-slate-500">Live MOMOA on Command Center</p>
             </div>
             <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-amber-400" />
           </div>

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "backend": "py -m backend",
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint src --ext js,jsx"

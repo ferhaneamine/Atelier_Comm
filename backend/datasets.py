@@ -12,14 +12,14 @@ from backend.models import Evaluation, NetworkSlice, ProblemConfig
 def preset_urban_8_slices() -> ProblemConfig:
     """Default workshop scenario: 8 heterogeneous 4G/5G network slices."""
     slices = (
-        NetworkSlice("S1", "Emergency Calls (eCall)", "4G/5G", 95.0, 8.0, 3.5, 125.0, lb=0.85, ub=1.00, spectral_efficiency=4.5, min_rate_mbps=30.6),
-        NetworkSlice("S2", "Real-Time Telemedicine", "5G NR", 150.0, 16.0, 8.0, 115.0, lb=0.65, ub=1.00, spectral_efficiency=6.5, min_rate_mbps=67.6),
-        NetworkSlice("S3", "Connected Vehicles (V2X)", "5G NR", 135.0, 15.0, 8.5, 100.0, lb=0.50, ub=1.00, spectral_efficiency=6.0, min_rate_mbps=45.0),
-        NetworkSlice("S4", "Smart Grid & Industrial IoT", "4G/5G", 120.0, 14.0, 6.0, 95.0, lb=0.40, ub=1.00, spectral_efficiency=4.0, min_rate_mbps=22.4),
-        NetworkSlice("S5", "Video Conferencing Pro", "4G LTE", 115.0, 18.0, 11.0, 80.0, lb=0.25, ub=1.00, spectral_efficiency=3.5, min_rate_mbps=15.75),
-        NetworkSlice("S6", "Mobile Web & Data 4G", "4G LTE", 105.0, 20.0, 12.5, 65.0, lb=0.15, ub=1.00, spectral_efficiency=3.2, min_rate_mbps=9.6),
-        NetworkSlice("S7", "4K/8K Video Streaming", "5G NR", 165.0, 28.0, 21.0, 50.0, lb=0.00, ub=1.00, spectral_efficiency=7.0, min_rate_mbps=0.0),
-        NetworkSlice("S8", "Cloud Gaming & VR", "5G NR", 180.0, 26.0, 24.0, 45.0, lb=0.00, ub=1.00, spectral_efficiency=7.2, min_rate_mbps=0.0),
+        NetworkSlice("S1", "Emergency Calls (eCall)", "4G/5G", 95.0, 8.0, 3.5, 125.0, lb=0.85, ub=1.00, spectral_efficiency=4.5, min_rate_mbps=30.6, zone="Riyadh Central", antenna="ANT-RUH-01"),
+        NetworkSlice("S2", "Real-Time Telemedicine", "5G NR", 150.0, 16.0, 8.0, 115.0, lb=0.65, ub=1.00, spectral_efficiency=6.5, min_rate_mbps=67.6, zone="Riyadh Central", antenna="ANT-RUH-01"),
+        NetworkSlice("S3", "Connected Vehicles (V2X)", "5G NR", 135.0, 15.0, 8.5, 100.0, lb=0.50, ub=1.00, spectral_efficiency=6.0, min_rate_mbps=45.0, zone="Jeddah Corniche", antenna="ANT-JED-01"),
+        NetworkSlice("S4", "Smart Grid & Industrial IoT", "4G/5G", 120.0, 14.0, 6.0, 95.0, lb=0.40, ub=1.00, spectral_efficiency=4.0, min_rate_mbps=22.4, zone="Jeddah Corniche", antenna="ANT-JED-01"),
+        NetworkSlice("S5", "Video Conferencing Pro", "4G LTE", 115.0, 18.0, 11.0, 80.0, lb=0.25, ub=1.00, spectral_efficiency=3.5, min_rate_mbps=15.75, zone="Dammam Industrial", antenna="ANT-DMM-01"),
+        NetworkSlice("S6", "Mobile Web & Data 4G", "4G LTE", 105.0, 20.0, 12.5, 65.0, lb=0.15, ub=1.00, spectral_efficiency=3.2, min_rate_mbps=9.6, zone="Dammam Industrial", antenna="ANT-DMM-01"),
+        NetworkSlice("S7", "4K/8K Video Streaming", "5G NR", 165.0, 28.0, 21.0, 50.0, lb=0.00, ub=1.00, spectral_efficiency=7.0, min_rate_mbps=0.0, zone="Makkah Central", antenna="ANT-MAK-01"),
+        NetworkSlice("S8", "Cloud Gaming & VR", "5G NR", 180.0, 26.0, 24.0, 45.0, lb=0.00, ub=1.00, spectral_efficiency=7.2, min_rate_mbps=0.0, zone="Makkah Central", antenna="ANT-MAK-01"),
     )
     return ProblemConfig(
         slices=slices,
@@ -67,6 +67,8 @@ def preset_smart_city_20_slices() -> ProblemConfig:
                 ub=ub,
                 spectral_efficiency=eta,
                 min_rate_mbps=round(lb * eta * bw, 2),
+                zone=f"{sector} Sector",
+                antenna=f"ANT-{sector[0]}-01",
             )
         )
 
@@ -113,6 +115,11 @@ def generate_random_problem(
 
     rng = np.random.default_rng(seed)
     techs = ("4G LTE", "5G NR", "4G/5G")
+    zone_pool = (
+        ("Riyadh Central", "ANT-RUH-01"),
+        ("Jeddah Corniche", "ANT-JED-01"),
+        ("Dammam Industrial", "ANT-DMM-01"),
+    )
     slices: list[NetworkSlice] = []
     for i in range(n_slices):
         tech = techs[int(rng.integers(0, len(techs)))]
@@ -124,6 +131,7 @@ def generate_random_problem(
         qos = float(np.round(rng.uniform(40.0, 120.0) + 25.0 * lb, 1))
         co2 = float(np.round(bw * rng.uniform(0.45, 0.95), 1))
         val = float(np.round(bw * rng.uniform(4.5, 8.0) + co2 * 1.4, 1))
+        zone, antenna = zone_pool[i % len(zone_pool)]
         slices.append(
             NetworkSlice(
                 slice_id=f"S{i + 1}",
@@ -137,6 +145,8 @@ def generate_random_problem(
                 ub=ub,
                 spectral_efficiency=eta,
                 min_rate_mbps=round(lb * eta * bw, 2),
+                zone=zone,
+                antenna=antenna,
             )
         )
 

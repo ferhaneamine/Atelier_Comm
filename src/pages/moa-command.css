@@ -1,0 +1,175 @@
+/* NETOPTIM — Command Center animations.
+   The page uses the shared light theme; this file only holds the motion that
+   cannot be expressed with Tailwind utilities. */
+
+.moa-page .moa-spark-bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(0);
+  animation: moa-bar-grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.moa-page .moa-zone {
+  transition: opacity 0.35s;
+}
+
+.moa-page .moa-cov {
+  animation: moa-breathe 5s ease-in-out infinite;
+}
+
+.moa-page .moa-ring {
+  fill: none;
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: moa-ring-pulse 3.6s ease-out infinite;
+}
+
+.moa-page .moa-tower {
+  animation: moa-float 6s ease-in-out infinite;
+}
+
+.moa-page .moa-beacon {
+  animation: moa-beacon 1.6s ease-in-out infinite;
+}
+
+.moa-page .moa-beacon.b2 {
+  animation-delay: -0.5s;
+}
+
+.moa-page .moa-beacon.b3 {
+  animation-delay: -1s;
+}
+
+.moa-page .moa-scan {
+  animation: moa-scan 1.35s linear infinite;
+}
+
+.moa-page .moa-donut-seg {
+  transition:
+    stroke-dasharray 1.15s cubic-bezier(0.2, 0.8, 0.2, 1),
+    stroke-dashoffset 1.15s cubic-bezier(0.2, 0.8, 0.2, 1),
+    stroke-width 0.2s,
+    opacity 0.2s;
+}
+
+.moa-page .moa-draw-line {
+  will-change: stroke-dashoffset;
+}
+
+.moa-page .moa-env-dot {
+  animation: moa-dot-pulse 2.4s ease-in-out infinite;
+}
+
+.moa-page .moa-city-star {
+  animation: moa-city-twinkle 3s ease-in-out infinite;
+}
+
+.moa-page .moa-city-arc {
+  animation: moa-city-dash 7s linear infinite;
+}
+
+.moa-page .moa-city-arc:nth-of-type(2) {
+  animation-duration: 9s;
+  animation-delay: -2s;
+}
+
+.moa-page .moa-city-arc:nth-of-type(3) {
+  animation-duration: 8s;
+  animation-delay: -4s;
+}
+
+@keyframes moa-bar-grow {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes moa-breathe {
+  0%,
+  100% {
+    opacity: 0.82;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes moa-ring-pulse {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.7;
+  }
+  70% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
+
+@keyframes moa-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes moa-beacon {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes moa-scan {
+  0% {
+    transform: translateY(-110%);
+  }
+  100% {
+    transform: translateY(250%);
+  }
+}
+
+@keyframes moa-dot-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes moa-city-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes moa-city-dash {
+  to {
+    stroke-dashoffset: -140;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moa-page *,
+  .moa-page *::before,
+  .moa-page *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+  }
+}

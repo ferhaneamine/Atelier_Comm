@@ -21,6 +21,8 @@ class NetworkSlice:
     ub: float = 1.0       # ub_i: maximum allowed allocation fraction in [lb_i, 1]
     spectral_efficiency: float = 1.0  # eta_i: Mbps/MHz (informational / SLA link)
     min_rate_mbps: float = 0.0        # D_i^min: guaranteed rate (Mbps)
+    zone: str = "Unassigned"          # geographic zone / area served by the antenna
+    antenna: str = "ANT-01"           # radio antenna (cell) carrying the slice
 
     def __post_init__(self) -> None:
         if self.value <= 0:

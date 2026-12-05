@@ -31,7 +31,7 @@ export default function AppLayout() {
             <p>© 2026 NETOPTIM · Smart Telecommunications Network Optimization</p>
             <p className="flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-              Frontend demo environment · API not connected
+              Demo workspace data · live MOMOA engine on Command Center
             </p>
           </footer>
         </main>
